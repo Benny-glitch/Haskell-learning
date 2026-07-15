@@ -1,10 +1,6 @@
 -- Random Exercise
 -- Factioral
 factorial :: (Integral a) => a -> a
-factorial x =
-  if x < 0
-    then error "Non esiste il fattoriale di un numero negativo"
-    else x
 factorial 0 = 1
 factorial n = n * factorial (n - 1)
 
@@ -15,3 +11,56 @@ last' :: [b] -> b
 last' [] = error "Non esiste un ultimo elemento di una lista vuota"
 last' [t] = t
 last' (x : xs) = last' xs
+
+-- 2. Penultimate
+myButLast :: [a] -> a
+myButLast [] = error "Non esiste un penultimo elemento di una lista vuota"
+myButLast [x, y] = x
+myButLast (x : xs) = myButLast xs
+
+-- 3. Find a element in a given index in a list
+elementAt :: [a] -> Int -> Maybe a
+elementAt [] _ = Nothing
+elementAt a n
+  | n < 1 = Nothing
+elementAt (x : _) 1 = Just x
+elementAt (x : xs) i = elementAt xs (i - 1)
+
+-- 4. Find the number of elements on a list
+myLength :: [a] -> Int
+myLength [] = 0
+myLength (x : xs) = 1 + myLength xs
+
+-- 5. Reverse a list of element
+myReverse :: [a] -> [a]
+myReverse list = helper list []
+  where
+    helper :: [a] -> [a] -> [a]
+    helper [] reversedList = reversedList
+    helper (x : xs) reversedList = helper xs (x : reversedList)
+
+-- 6. Palindrome function
+{-
+In this exercise we have to use the inverted list because a recursive approch exist but it will cost O(n^2) because
+we have to iterate every call to the last value for n element resulting an n*n
+-}
+
+isPalindrome :: (Eq a) => [a] -> Bool
+isPalindrome list = list == helper list []
+  where
+    helper :: [a] -> [a] -> [a]
+    helper [] reversedList = reversedList
+    helper (x : xs) reversedList = helper xs (x : reversedList)
+
+-- 7. Flatten -> Take a list of lists and ouput a single list of elements Ex. [1,2,[3,4,[5]]] -> [1,2,3,4,5]
+
+-- Personalized data type for the Nested List because Haskell can use a two level list but can't use multilevel list
+data NestedList a
+  = Elem a
+  | List [NestedList a]
+  deriving (Show) -- deriving is used to inherit the genreals function like print or compare
+
+flatten :: NestedList a -> [a]
+flatten (List []) = []
+flatten (Elem x) = [x]
+flatten List (x : xs) =
