@@ -75,4 +75,14 @@ compress (x : y : ys)
     | x /= y = x : compress (y : ys)
     | x == y = compress (y : ys)
 
+-- 9. Pack consecutive duplicates of a list of elements into sublists.
+pack :: Eq a => [a] -> [[a]]
+pack [] = []
+pack [a] = [[a]]
+pack (x : y : ys)
+    |   x == y    = (x : equalList) : otherLists
+    |   otherwise = [x] : pack (y : ys)
+    where
+        (equalList : otherLists) = pack (y : ys)
+
 -- 9. Run lenght encoding of a list consecutive duplicates of elements are sotred using a tuple of (numOccurence, value)
