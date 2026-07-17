@@ -63,4 +63,16 @@ data NestedList a
 flatten :: NestedList a -> [a]
 flatten (List []) = []
 flatten (Elem x) = [x]
-flatten List (x : xs) =
+flatten (List (x : xs)) = flatten x ++ flatten (List xs)
+-- The problem was that I created a custom data type and I needed in the call to define the type of the input value
+
+-- 8. Eliminates consecutive elements in a list of values
+-- Eq is the class of types that can be compared using like == or /=
+compress :: Eq a => [a] -> [a]
+compress [] = []
+compress [a] = [a]
+compress (x : y : ys)
+    | x /= y = x : compress (y : ys)
+    | x == y = compress (y : ys)
+
+-- 9. Run lenght encoding of a list consecutive duplicates of elements are sotred using a tuple of (numOccurence, value)
