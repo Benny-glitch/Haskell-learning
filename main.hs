@@ -84,5 +84,3 @@ pack (x : y : ys)
     |   otherwise = [x] : pack (y : ys)
     where
         (equalList : otherLists) = pack (y : ys)
-
--- 9. Run lenght encoding of a list consecutive duplicates of elements are sotred using a tuple of (numOccurence, value)
