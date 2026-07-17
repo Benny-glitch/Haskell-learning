@@ -84,3 +84,35 @@ pack (x : y : ys)
     |   otherwise = [x] : pack (y : ys)
     where
         (equalList : otherLists) = pack (y : ys)
+
+-- 10. Use the pack function wrote on the other exercise to encode the data on a tuple formed (n, e) number of the duplicates n of the element e
+encode :: Eq a => [a] -> [(Int, a)]
+encode [] = []
+encode [a] = [(1, a)]
+encode x =
+    let packResult = pack x
+    in map (\counting -> (length counting, head counting)) packResult
+-- Problem was that I doesn´t know how to map the expected outpat pattern with the output of the function pack so I had to use map that take a function
+-- that in my case is counting the \ is only to tell haskell to do it for all the lists on the list use lenght to count and head to pick the first element
+-- and in the end the list to where perform the counting
+
+-- 11. Modify the encode function in such way that if an element has no duplicates is copied into the result list. Only elements with duplicates are trasferred
+-- as (Multiple n x)
+
+-- Data type Encoding
+data Encoding a
+    = Single a
+    | Multiple Int a
+    deriving (Show)
+
+encodeMultiplexer :: Eq a => [a] -> [Encoding a]
+encodeMultiplexer [] = []
+encodeMultiplexer x =
+    let encodeResult = encode x
+    in map (\(count, char) ->
+        if count == 1
+            then Single  char
+            else Multiple count  char
+        ) encodeResult
+
+
